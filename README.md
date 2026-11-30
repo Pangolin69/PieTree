@@ -364,8 +364,6 @@ Please cite PieTree as
 
 Please also cite the programs that produced your data:
 
-Please also cite the programs that produced your data.
-
 Concordance factors
 Minh BQ, Hahn MW, Lanfear R (2020) New methods to calculate concordance factors for phylogenomic datasets. Molecular Biology and Evolution 37:2727–2733. https://doi.org/10.1093/molbev/msaa106
 
