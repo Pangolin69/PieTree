@@ -360,6 +360,19 @@ PieTree is open source under the [MIT licence](LICENSE), free to use, change and
 
 Please cite PieTree as
 
-> Poczai P. et al. (in preparation). PieTree: an interactive desktop application for mapping concordance and conflict onto phylogenetic trees.
+> Poczai P (2027) PieTree: an interactive desktop application for mapping concordance and conflict onto phylogenetic trees. Journal of Molecular Evolution, submitted
 
-Please also cite the programs that produced your data: Minh BQ, Hahn MW, Lanfear R (2020) Mol Biol Evol 37:2727–2733 and Mo YK, Lanfear R, Hahn MW, Minh BQ (2023) Bioinformatics 39:btac741 for concordance factors; Wong TKF et al. (2026) Mol Biol Evol msag117 for IQ-TREE 3; and Smith SA, Moore MJ, Brown JW, Yang Y (2015) BMC Evol Biol 15:150 for PhyParts.
+Please also cite the programs that produced your data:
+
+Please also cite the programs that produced your data.
+
+Concordance factors
+Minh BQ, Hahn MW, Lanfear R (2020) New methods to calculate concordance factors for phylogenomic datasets. Molecular Biology and Evolution 37:2727–2733. https://doi.org/10.1093/molbev/msaa106
+
+Mo YK, Lanfear R, Hahn MW, Minh BQ (2023) Updated site concordance factors minimize effects of homoplasy and taxon sampling. Bioinformatics 39:btac741. https://doi.org/10.1093/bioinformatics/btac741
+
+IQ-TREE 3
+Wong TKF, Ly-Trong N, Ren H, Demotte P, Baños H, Roger AJ, Susko E, Bielow C, De Maio N, Goldman N, Hahn MW, dos Reis M, Le VS, Huttley GA, Lanfear R, Minh BQ (2026) IQ-TREE 3: phylogenomic inference software using complex evolutionary models. Molecular Biology and Evolution 43:msag117. https://doi.org/10.1093/molbev/msag117
+
+PhyParts
+Smith SA, Moore MJ, Brown JW, Yang Y (2015) Analysis of phylogenomic datasets reveals conflict, concordance, and gene duplications with examples from animals and plants. BMC Evolutionary Biology 15:150. https://doi.org/10.1186/s12862-015-0423-0
