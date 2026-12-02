@@ -39,17 +39,37 @@ Download the latest `pietree-0.3.0.zip` from the [Releases page](https://github.
 
 PieTree needs Java 21 or newer. If it is missing, install the free Temurin build from [adoptium.net](https://adoptium.net). Unzip the download anywhere; nothing else is installed.
 
-**Mac.** macOS quarantines a downloaded folder. Remove the quarantine once in Terminal by typing the command below, dragging the PieTree folder into the window and pressing Return.
+### Security warnings on macOS and Windows
+
+When you first open PieTree, macOS or Windows may warn that the app comes from an unidentified developer or that it was blocked to protect your computer. This does not mean anything harmful was found. Both systems show this warning for any program downloaded from the internet that has not been signed with a paid developer certificate, and PieTree is not signed yet. Download PieTree only from the [Releases page](https://github.com/Pangolin69/PieTree/releases). Each download only has to be unblocked once, using either the menus or the command line as described below.
+
+**macOS, using the menus.** Double-click PieTree.app and close the warning. Open System Settings, choose Privacy & Security, scroll down to the Security section, and click **Open Anyway** next to the message about PieTree. Confirm with your password or Touch ID, then click **Open**. On macOS 14 Sonoma and earlier you can instead Control-click PieTree.app, choose **Open**, and confirm.
+
+**macOS, using the command line.** Open Terminal and remove the quarantine flag that macOS adds to downloaded files. Type the command below with a space at the end, drag the unzipped PieTree folder into the Terminal window to fill in its path, and press Return.
 
 ```
 xattr -dr com.apple.quarantine /path/to/pietree-0.3.0
 ```
 
-Then double-click **PieTree.app**. You can drag it to Applications and to the Dock, and drop tree or concordance files on its icon. If macOS still refuses, open System Settings, Privacy & Security, and click Open Anyway.
+To check that the flag is gone, run `xattr -lr /path/to/pietree-0.3.0`. The output should not mention `com.apple.quarantine`.
 
-**Windows.** Double-click `Create desktop shortcut (Windows).vbs` once to put a PieTree shortcut with its icon on the desktop, or double-click `pietree-gui.bat`.
+**Windows, using the menus.** The simplest way is to unblock the zip before you extract it. Right-click `pietree-0.3.0.zip`, choose **Properties**, tick **Unblock** at the bottom of the General tab, click **OK**, and then extract the zip. If you have already extracted it and the blue "Windows protected your PC" window appears, click **More info** and then **Run anyway**.
 
-**Linux.** Run `bin/pietree`, or double-click `bin/pietree.jar`.
+**Windows, using the command line.** Open PowerShell and unblock every file in the extracted folder, changing the path if you extracted it somewhere else.
+
+```powershell
+Get-ChildItem -Path "$env:USERPROFILE\Downloads\pietree-0.3.0" -Recurse | Unblock-File
+```
+
+You can also unblock the zip itself before extracting it.
+
+```powershell
+Unblock-File -Path "$env:USERPROFILE\Downloads\pietree-0.3.0.zip"
+```
+
+**Linux.** No warning is shown. If the launcher does not start, make it executable with `chmod +x bin/pietree`.
+
+Please do not switch off Gatekeeper on macOS (for example with `spctl --master-disable`) or SmartScreen on Windows. Those settings protect your whole computer, and PieTree only needs the one-time unblocking described here. Signed and notarised releases are planned, and once they are available these warnings will no longer appear.
 
 **First run.** Choose Help, Open example data to load a complete example with gCF, sCF and PhyParts results, or try the folders in **Test files**, whose README explains what each one shows.
 
