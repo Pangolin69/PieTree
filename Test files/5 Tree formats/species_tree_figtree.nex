@@ -1,0 +1,24 @@
+#NEXUS
+begin taxa;
+  dimensions ntax=14;
+end;
+
+begin trees;
+  translate
+    1 Capsicum_annuum,
+    2 Jaltomata_procumbens,
+    3 Lycianthes_biflora,
+    4 Solanum_americanum,
+    5 Solanum_chacoense,
+    6 Solanum_commersonii,
+    7 Solanum_dulcamara,
+    8 Solanum_habrochaites,
+    9 Solanum_lycopersicum,
+    10 Solanum_melongena,
+    11 Solanum_nigrum,
+    12 Solanum_pennellii,
+    13 Solanum_pimpinellifolium,
+    14 Solanum_tuberosum
+  ;
+  tree tree_1 = [&R] ((2:0.09,(((9:0.012,13:0.01)[&alrt=73.3,ufboot=74]73.3/74:0.006,(12:0.02,8:0.018)[&alrt=82.9,ufboot=85]82.9/85:0.004)[&alrt=99.2,ufboot=100]99.2/100:0.03,((14:0.008,(5:0.006,6:0.007)[&alrt=63.9,ufboot=74]63.9/74:0.002)[&alrt=99.3,ufboot=100]99.3/100:0.025,((4:0.015,11:0.013)[&alrt=72.7,ufboot=74]72.7/74:0.02,(7:0.04,10:0.05)[&alrt=90.8,ufboot=100]90.8/100:0.003)[&alrt=65.3,ufboot=74]65.3/74:0.007)[&alrt=76.8,ufboot=85]76.8/85:0.01)[&alrt=91.5,ufboot=100]91.5/100:0.06)[&alrt=96.6,ufboot=100]96.6/100:0,(1:0.07,3:0.08)[&alrt=96.6,ufboot=100]96.6/100:0.03);
+end;
