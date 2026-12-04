@@ -19,7 +19,7 @@ Download the latest `pietree-0.4.0.zip` from the [Releases page](https://github.
 ## Contents
 
 1. [Installing and starting](#1-installing-and-starting)
-2. [Toolbar](#2-the-window)
+2. [Toolbar and menus](#2-toolbar-and-menus)
 3. [Input files](#3-input-files)
 4. [Pies](#4-pies)
 5. [Branch labels](#5-branch-labels)
@@ -81,9 +81,9 @@ Please do not switch off Gatekeeper on macOS (for example with `spctl --master-d
 
 ![PieTree when it opens](docs/screenshots/s01_start.png)
 
-## 2. Toolbar
+## 2. Toolbar and menus
 
-The toolbar runs across the top, the figure fills the centre as a white page, the side panel on the right holds the drawing settings, and the status bar at the bottom shows the last message, with a Log button for the full history of the session.
+The PieTree window has four parts. The toolbar runs across the top, the figure fills the centre as a white page, the side panel on the right holds the drawing settings, and the status bar at the bottom shows the last message, with a Log button for the full history of the session. The tables below list every toolbar button and menu.
 
 ![The PieTree window with the example data](docs/screenshots/s02_window.png)
 
@@ -135,9 +135,9 @@ Import both tables. PieTree joins them by bipartition, so different branch IDs i
 
 **How values are matched.** Every value is stored by the taxa on each side of its branch, not by a node of a file. Pies therefore stay on their branches when you reroot, rotate or ladderize, and they move onto any other tree with the same taxa, for example an ASTRAL or dated tree opened after the import. PhyParts values are rooted clades, so root the species tree as the gene trees were rooted. Taxa and branches that cannot be matched are reported in the log.
 
-### More support measures 
+### ASTRAL, Quartet Sampling, internode certainty and BUCKy
 
-PieTree also reads four further summaries of gene tree discordance and draws each as a pie on every branch. Use **File, Import other support** or the **More support** button, or simply open or drop the files on the window, because PieTree recognises them.
+Besides IQ-TREE and PhyParts, PieTree reads four further summaries of gene tree discordance and draws each as a pie on every branch. Use **File, Import other support** or the **More support** button, or simply open or drop the files on the window, because PieTree recognises them.
 
 ![The Import other support menu](docs/screenshots/s21_import_menu.png)
 
