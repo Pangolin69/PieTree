@@ -1,0 +1,15 @@
+#NEXUS
+begin trees;
+
+	tree tree1 = [&R] ((Jaltomata_procumbens[&qf=0.63]:0.09,(((Solanum_lycopersicum[&qf=0.92]:0.012,Solanum_pimpinellifolium[&qf=0.76]:0.01)[&label=QS4,freq=0.96,qc=0.85,qd=0.33,qi=0.85,reps=2e+02,score=0.85/0.33/0.85]:0.006,(Solanum_pennellii[&qf=0.69]:0.02,Solanum_habrochaites[&qf=0.78]:0.018)[&label=QS5,freq=0.83,qc=0.49,qd=1,qi=0.84,reps=2e+02,score=0.49/1/0.84]:0.004)[&label=QS3,freq=0.97,qc=0.85,qd=0.67,qi=0.89,reps=2e+02,score=0.85/0.67/0.89]:0.03,((Solanum_tuberosum[&qf=0.79]:0.008,(Solanum_chacoense[&qf=0.79]:0.006,Solanum_commersonii[&qf=0.65]:0.007)[&label=QS8,freq=0.8,qc=0.42,qd=0.94,qi=0.81,reps=2e+02,score=0.42/0.94/0.81]:0.002)[&label=QS7,freq=0.98,qc=0.89,qd=1,qi=0.87,reps=2e+02,score=0.89/1/0.87]:0.025,((Solanum_americanum[&qf=0.59]:0.015,Solanum_nigrum[&qf=0.68]:0.013)[&label=QS10,freq=0.98,qc=0.88,qd=0.5,qi=0.81,reps=2e+02,score=0.88/0.5/0.81]:0.02,(Solanum_dulcamara[&qf=0.71]:0.04,Solanum_melongena[&qf=0.62]:0.05)[&label=QS11,freq=0.73,qc=0.32,qd=0.65,qi=0.81,reps=2e+02,score=0.32/0.65/0.81]:0.003)[&label=QS9,freq=0.78,qc=0.39,qd=0.88,qi=0.79,reps=2e+02,score=0.39/0.88/0.79]:0.007)[&label=QS6,freq=0.98,qc=0.89,qd=1,qi=0.87,reps=2e+02,score=0.89/1/0.87]:0.01)[&label=QS2,freq=0.94,qc=0.76,qd=0.6,qi=0.84,reps=2e+02,score=0.76/0.6/0.84]:0.06)[&label=QS1,freq=1,qc=1,qd=NA,qi=0.96,reps=2e+02,score=1/NA/0.96]:0.0,(Capsicum_annuum[&qf=0.55]:0.07,Lycianthes_biflora[&qf=0.66]:0.08):0.03);
+
+end;
+
+
+
+begin figtree;
+
+	set appearance.branchColorAttribute="freq";
+	set nodeLabels.displayAttribute="label";
+end;
+

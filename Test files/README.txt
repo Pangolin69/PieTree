@@ -8,7 +8,7 @@ The quickest start needs no files at all. In PieTree choose Help > Open example 
 
 To use a folder here, open PieTree, select all the files in the folder and drop them on the
 PieTree window (or on the PieTree icon on a Mac). You can also load them from the toolbar with
-Open tree, IQ-TREE CF and PhyParts. The folder "Expected figures" shows what each test gives
+Open tree, IQ-TREE CF, PhyParts and More support. The folder "Expected figures" shows what each test gives
 when drawn from the command line.
 
 1 IQ-TREE gCF and sCF
@@ -40,6 +40,34 @@ when drawn from the command line.
    The same tree as NEXUS with a translate table and FigTree annotations, without branch lengths
    (drawn as a cladogram), with quoted taxon names, and the 120 gene trees as a multi-tree file
    (PieTree opens the first tree). Open each with Open tree.
+
+6 ASTRAL quartet support
+   An ASTRAL tree written with -t 2: every branch carries q1, q2 and q3 (the share of quartets
+   supporting the main topology and its two alternatives), local posterior probabilities and EN.
+   Open the tree file (or drop it). The pies show q1, q2 and q3; the branch labels show the local
+   posterior probability. Then try: Below branch = "ASTRAL quartet support q1 (%)".
+
+7 Quartet Sampling
+   Output of Quartet Sampling (Pease et al. 2018) for 200 replicates per branch:
+   RESULT.labeled.tre.figtree, RESULT.labeled.tre, RESULT.node.scores.csv and
+   RESULT.node.counts.csv. Drop all the files (or open any one of them). The pies show
+   concordant, major discordant, minor discordant and uninformative quartets; the labels show
+   QC/QD/QI. Then try: Node numbers = "Quartet Sampling node labels".
+
+8 Internode certainty
+   A RAxML_IC_Score_BranchLabels file as written by raxmlHPC -f i, with IC and ICA on every
+   internal branch, and the gene trees it was computed from. Open the IC file. Each pie shows the
+   share of the branch against its most frequent conflicting bipartition implied by its IC; the
+   labels show IC/ICA. Root on Capsicum and Lycianthes to match the other folders.
+
+9 BUCKy
+   A BUCKy .concordance file with sample-wide and genome-wide concordance factors and their 95%
+   credibility intervals. Open or drop it; PieTree draws the primary concordance tree. The pies
+   show the concordance factor, the most supported conflicting split and the rest. Then try:
+   Above branch = "BUCKy CF with 95% credibility interval".
+
+   Folders 6 to 9 come from the same simulation (400 gene trees), so you can open the tree from
+   one folder and add the others with File > Import other support to compare the measures.
 
 Things to try with any folder
    Select a tip and press Delete to remove it from the tree.
