@@ -2,11 +2,11 @@
 
 **Interactive desktop application for mapping concordance and conflict onto phylogenetic trees**
 
-PieTree draws IQ-TREE concordance factors (gCF and sCF) and PhyParts gene tree conflict (Smith et al. 2015) as pie charts on an editable phylogenetic tree, and exports publication-ready figures. You can reroot, rotate, collapse, prune, colour and label the tree with the pies staying on their branches, add Smith-style conflict charts and a gCF against sCF plot, and export vector PDF, SVG or EPS or high-resolution PNG, TIFF, JPEG or BMP.
+PieTree draws IQ-TREE concordance factors (gCF and sCF), PhyParts gene tree conflict (Smith et al. 2015), ASTRAL quartet support, Quartet Sampling scores, internode certainty and BUCKy concordance factors as pie charts on an editable phylogenetic tree, and exports publication-ready figures. You can reroot, rotate, collapse, prune, colour and label the tree with the pies staying on their branches, add Smith-style conflict charts and a gCF against sCF plot, and export vector PDF, SVG or EPS or high-resolution PNG, TIFF, JPEG or BMP.
 
 PieTree does not depend on the organisms studied. It works for any multilocus dataset, whether plants, fungi, animals, algae or microbes, and whether the loci come from transcriptomes, target capture (for example Angiosperms353), ultraconserved elements, BUSCO genes or organelle genomes.
 
-Version 0.3.0 (beta). Developed by the Museomics Research Group, Finnish Museum of Natural History (LUOMUS), University of Helsinki. Open source under the [MIT licence](LICENSE).
+Version 0.4.0 (beta). Developed by the Museomics Research Group, Finnish Museum of Natural History (LUOMUS), University of Helsinki. Open source under the [MIT licence](LICENSE).
 
 ![An example PieTree figure](docs/example_figure.png)
 
@@ -14,7 +14,7 @@ Version 0.3.0 (beta). Developed by the Museomics Research Group, Finnish Museum 
 
 ## Download
 
-Download the latest `pietree-0.3.0.zip` from the [Releases page](https://github.com/Pangolin69/PieTree/releases). The zip contains the Mac app, Windows and Linux launchers, the program as a single `pietree.jar`, and a **Test files** folder with example data for every feature.
+Download the latest `pietree-0.4.0.zip` from the [Releases page](https://github.com/Pangolin69/PieTree/releases). The zip contains the Mac app, Windows and Linux launchers, the program as a single `pietree.jar`, and a **Test files** folder with example data for every feature.
 
 ## Contents
 
@@ -39,6 +39,14 @@ Download the latest `pietree-0.3.0.zip` from the [Releases page](https://github.
 
 PieTree needs Java 21 or newer. If it is missing, install the free Temurin build from [adoptium.net](https://adoptium.net). Unzip the download anywhere; nothing else is installed.
 
+**Mac.** Double-click **PieTree.app**. You can drag it to Applications and to the Dock, and drop tree or concordance files on its icon. The first time, macOS will probably block it; see the next section.
+
+**Windows.** Double-click `Create desktop shortcut (Windows).vbs` once to put a PieTree shortcut with its icon on the desktop, or double-click `pietree-gui.bat`.
+
+**Linux.** Run `bin/pietree`, or double-click `bin/pietree.jar`.
+
+**First run.** Choose Help, Open example data to load a complete example with gCF, sCF and PhyParts results, or try the folders in **Test files**, whose README explains what each one shows.
+
 ### Security warnings on macOS and Windows
 
 When you first open PieTree, macOS or Windows may warn that the app comes from an unidentified developer or that it was blocked to protect your computer. This does not mean anything harmful was found. Both systems show this warning for any program downloaded from the internet that has not been signed with a paid developer certificate, and PieTree is not signed yet. Download PieTree only from the [Releases page](https://github.com/Pangolin69/PieTree/releases). Each download only has to be unblocked once, using either the menus or the command line as described below.
@@ -48,30 +56,28 @@ When you first open PieTree, macOS or Windows may warn that the app comes from a
 **macOS, using the command line.** Open Terminal and remove the quarantine flag that macOS adds to downloaded files. Type the command below with a space at the end, drag the unzipped PieTree folder into the Terminal window to fill in its path, and press Return.
 
 ```
-xattr -dr com.apple.quarantine /path/to/pietree-0.3.0
+xattr -dr com.apple.quarantine /path/to/pietree-0.4.0
 ```
 
-To check that the flag is gone, run `xattr -lr /path/to/pietree-0.3.0`. The output should not mention `com.apple.quarantine`.
+To check that the flag is gone, run `xattr -lr /path/to/pietree-0.4.0`. The output should not mention `com.apple.quarantine`.
 
-**Windows, using the menus.** The simplest way is to unblock the zip before you extract it. Right-click `pietree-0.3.0.zip`, choose **Properties**, tick **Unblock** at the bottom of the General tab, click **OK**, and then extract the zip. If you have already extracted it and the blue "Windows protected your PC" window appears, click **More info** and then **Run anyway**.
+**Windows, using the menus.** The simplest way is to unblock the zip before you extract it. Right-click `pietree-0.4.0.zip`, choose **Properties**, tick **Unblock** at the bottom of the General tab, click **OK**, and then extract the zip. If you have already extracted it and the blue "Windows protected your PC" window appears, click **More info** and then **Run anyway**.
 
 **Windows, using the command line.** Open PowerShell and unblock every file in the extracted folder, changing the path if you extracted it somewhere else.
 
 ```powershell
-Get-ChildItem -Path "$env:USERPROFILE\Downloads\pietree-0.3.0" -Recurse | Unblock-File
+Get-ChildItem -Path "$env:USERPROFILE\Downloads\pietree-0.4.0" -Recurse | Unblock-File
 ```
 
 You can also unblock the zip itself before extracting it.
 
 ```powershell
-Unblock-File -Path "$env:USERPROFILE\Downloads\pietree-0.3.0.zip"
+Unblock-File -Path "$env:USERPROFILE\Downloads\pietree-0.4.0.zip"
 ```
 
 **Linux.** No warning is shown. If the launcher does not start, make it executable with `chmod +x bin/pietree`.
 
 Please do not switch off Gatekeeper on macOS (for example with `spctl --master-disable`) or SmartScreen on Windows. Those settings protect your whole computer, and PieTree only needs the one-time unblocking described here. Signed and notarised releases are planned, and once they are available these warnings will no longer appear.
-
-**First run.** Choose Help, Open example data to load a complete example with gCF, sCF and PhyParts results, or try the folders in **Test files**, whose README explains what each one shows.
 
 ![PieTree when it opens](docs/screenshots/s01_start.png)
 
@@ -87,6 +93,7 @@ The toolbar runs across the top, the figure fills the centre as a white page, th
 | Open tree | Opens a Newick or NEXUS tree |
 | IQ-TREE CF | Imports IQ-TREE `.cf.stat` tables |
 | PhyParts | Imports PhyParts output |
+| More support | Imports ASTRAL quartet support, Quartet Sampling, internode certainty or BUCKy output |
 | Export | Opens the Export window |
 | Plot | Opens the gCF and sCF plot window |
 | Undo, Redo | Steps back or forward through edits (100 steps) |
@@ -101,7 +108,7 @@ The toolbar runs across the top, the figure fills the centre as a white page, th
 
 | Menu | Contents |
 |---|---|
-| File | Open tree, Import IQ-TREE, Import PhyParts, Export figure, Export gCF and sCF plot, Save tree as Newick, Save settings, Load settings, Close tree |
+| File | Open tree, Import IQ-TREE, Import PhyParts, Import other support (ASTRAL, Quartet Sampling, internode certainty, BUCKy), Export figure, Export gCF and sCF plot, Save tree as Newick, Save settings, Load settings, Close tree |
 | Edit | Undo, Redo, Root here, Root on outgroup, Rotate, Ladderize (both directions), Collapse or expand, Colour branches, Shade clade, Label clade, Rename tip, Tip label colour, Delete, Remove all conflict charts, Clear formatting |
 | Plot | gCF and sCF plot, Export gCF and sCF plot, Legend |
 | View | Zoom in, Zoom out, Fit width |
@@ -128,6 +135,39 @@ Import both tables. PieTree joins them by bipartition, so different branch IDs i
 
 **How values are matched.** Every value is stored by the taxa on each side of its branch, not by a node of a file. Pies therefore stay on their branches when you reroot, rotate or ladderize, and they move onto any other tree with the same taxa, for example an ASTRAL or dated tree opened after the import. PhyParts values are rooted clades, so root the species tree as the gene trees were rooted. Taxa and branches that cannot be matched are reported in the log.
 
+### More support measures 
+
+PieTree also reads four further summaries of gene tree discordance and draws each as a pie on every branch. Use **File, Import other support** or the **More support** button, or simply open or drop the files on the window, because PieTree recognises them.
+
+![The Import other support menu](docs/screenshots/s21_import_menu.png)
+
+| Program | File to choose | Pie slices | Branch labels |
+|---|---|---|---|
+| ASTRAL or ASTER | the tree written with `-t 2` (or `-t 8`) | q1, q2, q3: quartets supporting the main topology and its two alternatives | local posterior probability, or q1 (%) |
+| Quartet Sampling | `RESULT.labeled.tre.figtree`, or `RESULT.node.scores.csv` with `RESULT.labeled.tre` (`RESULT.node.counts.csv` is used when present) | concordant, major discordant, minor discordant and uninformative quartets | QC/QD/QI, or QC |
+| RAxML `-f i` or QuartetScores | `RAxML_IC_Score_BranchLabels.*`, or the QuartetScores tree | the branch against its most frequent conflicting bipartition, as implied by its IC | IC/ICA, or IC |
+| BUCKy | the `.concordance` file | concordance factor, most supported conflicting split, the rest | CF, or CF with its 95% credibility interval |
+
+Like the IQ-TREE values, these are stored by bipartition, so they stay on their branches when you reroot and can be combined with any other pie, for example an ASTRAL pie with a BUCKy ring. Quartet Sampling node labels (QS1, QS2 …) can be shown under **Node numbers**.
+
+![ASTRAL quartet support](docs/screenshots/s17_astral.png)
+
+*ASTRAL quartet support: q1 in blue, q2 and q3 in green and red, with the local posterior probability above each branch.*
+
+![Quartet Sampling](docs/screenshots/s18_quartet_sampling.png)
+
+*Quartet Sampling: concordant, major and minor discordant and uninformative quartets, with QC/QD/QI above each branch.*
+
+![Internode certainty](docs/screenshots/s19_internode_certainty.png)
+
+*Internode certainty from RAxML: IC/ICA above each branch.*
+
+![BUCKy concordance factors](docs/screenshots/s20_bucky.png)
+
+*BUCKy: the primary concordance tree with sample-wide concordance factors.*
+
+The pie for internode certainty is derived from the IC score itself. IC = 1 − H(p), where H is the binary entropy and p is the frequency of the branch relative to its most frequent conflicting bipartition (Salichos and Rokas 2013), so each IC gives one p. For quartet-based IC scores from QuartetScores, the pie shows the share that the score implies, not a count.
+
 ## 4. Pies
 
 Pies are set under **Pies** in the side panel. After an import PieTree picks sensible pies itself (gCF with an sCF ring when both are loaded), which you can change at any time.
@@ -136,12 +176,12 @@ Pies are set under **Pies** in the side panel. After an import PieTree picks sen
 
 | Setting | Choices and effect |
 |---|---|
-| Pie | None, gCF (IQ-TREE), sCF (IQ-TREE) or PhyParts |
+| Pie | None, gCF (IQ-TREE), sCF (IQ-TREE), PhyParts, quartet support (ASTRAL), Quartet Sampling, internode certainty or BUCKy CF |
 | Second pie | None or another summary, drawn with the first |
 | Two pies as | Pie and outer ring, or two pies side by side (first on the node, second on its branch) |
 | Radius (pt) | Pie size, 2 to 30 points |
 | Outline, Outline width, Draw outline | Colour and thickness of the circle around each pie and ring, or no outline |
-| Node numbers | None; 1, 2, 3 down the tree; PhyParts node IDs; or IQ-TREE branch IDs |
+| Node numbers | None; 1, 2, 3 down the tree; PhyParts node IDs; IQ-TREE branch IDs; or Quartet Sampling node labels |
 | Size pies by informative genes or sites | Pie area follows the number of informative gene trees, decisive gene trees or informative sites, as in Smith et al. (2015) |
 | Slice colours | One colour button per slice for each shown summary, with Reset colours |
 
@@ -163,6 +203,11 @@ Under **Branch labels**, choose what is printed above and below each internal br
 | sCF (%) | Site concordance factor |
 | PhyParts concordant genes | Gene trees concordant with the clade |
 | PhyParts conflicting genes | Gene trees in conflict with the clade |
+| ASTRAL quartet support q1 (%) | Share of quartets supporting the branch |
+| ASTRAL local posterior probability | Local PP of the branch |
+| Quartet Sampling QC/QD/QI, or QC | Quartet Sampling scores |
+| Internode certainty (IC), or IC/ICA | Internode certainty scores |
+| BUCKy concordance factor, with or without its 95% credibility interval | BUCKy sample-wide CF |
 
 Size and colour apply to all branch labels, and **Hide support below** hides support values under a threshold.
 
@@ -304,7 +349,11 @@ pietree plot --tree species.treefile --phyparts out.concon.tre --genes 353 \
 | `--iqtree FILE.cf.stat` | IQ-TREE table; repeat for a gCF run and an sCF run |
 | `--phyparts FILE` | Any PhyParts output file or the `-o` prefix |
 | `--genes N` | Number of gene trees given to PhyParts |
-| `--pie`, `--pie2` | `gcf`, `scf`, `phyparts` or `none` |
+| `--astral FILE` | ASTRAL or ASTER tree written with `-t 2` |
+| `--qs FILE` | Quartet Sampling `RESULT.labeled.tre.figtree` or `RESULT.node.scores.csv` |
+| `--ic FILE` | `RAxML_IC_Score_BranchLabels.*` or a QuartetScores tree |
+| `--bucky FILE` | BUCKy `.concordance` file |
+| `--pie`, `--pie2` | `gcf`, `scf`, `phyparts`, `astral`, `qs`, `ic`, `bucky` or `none` |
 | `--outgroup A,B,...` | Root on the clade of these taxa |
 | `--ladderize up` or `down` | Order clades by size |
 | `--cladogram` | Ignore branch lengths |
@@ -359,7 +408,7 @@ The **Log** button in the status bar shows every message of the session, includi
 
 | Problem | What to do |
 |---|---|
-| macOS says PieTree cannot be opened | Run the `xattr` command from section 1 on the folder, or use Privacy & Security, Open Anyway |
+| macOS or Windows says PieTree cannot be opened | See [Security warnings on macOS and Windows](#security-warnings-on-macos-and-windows) in section 1 |
 | "PieTree needs Java 21 or newer" | Install Temurin 21 or later from adoptium.net |
 | "Cannot find prefix.cf.branch" | Keep each `.cf.stat` beside its `.cf.branch` |
 | Some branches have no pie | Those bipartitions are not in the tree on screen; the log lists them |
@@ -367,10 +416,11 @@ The **Log** button in the status bar shows every message of the session, includi
 | The grey PhyParts slice is too large or too small | Give the true number of gene trees when importing |
 | No Add conflict chart in the menu | Import PhyParts output that includes `.hist` and `.node.key` |
 | The gCF and sCF plot is empty | Import both IQ-TREE tables |
+| An ASTRAL tree gives no pies | Run ASTRAL with `-t 2` (or `-t 8`); `-t 3` and `-t 4` write posterior probabilities only |
 | Pies or labels overlap | Increase tip spacing, reduce the pie radius or collapse clades |
 | A journal wants embedded fonts | Export SVG and save it as PDF from Illustrator or Inkscape, or export TIFF |
 
-PieTree draws what IQ-TREE and PhyParts computed; it does not compute concordance or test hypotheses. The figure is a rectangular tree; circular and unrooted layouts are not available in this version.
+PieTree draws what the source programs computed; it does not compute concordance or test hypotheses. The figure is a rectangular tree; circular and unrooted layouts are not available in this version.
 
 ## 16. Licence and how to cite
 
@@ -382,15 +432,38 @@ Please cite PieTree as
 
 > Poczai P (2027) PieTree: an interactive desktop application for mapping concordance and conflict onto phylogenetic trees. Journal of Molecular Evolution, submitted
 
-Please also cite the programs that produced your data:
+Please also cite the programs that produced your data.
 
-Concordance factors
+**Concordance factors**
+
 Minh BQ, Hahn MW, Lanfear R (2020) New methods to calculate concordance factors for phylogenomic datasets. Molecular Biology and Evolution 37:2727–2733. https://doi.org/10.1093/molbev/msaa106
 
 Mo YK, Lanfear R, Hahn MW, Minh BQ (2023) Updated site concordance factors minimize effects of homoplasy and taxon sampling. Bioinformatics 39:btac741. https://doi.org/10.1093/bioinformatics/btac741
 
-IQ-TREE 3
+**IQ-TREE 3**
+
 Wong TKF, Ly-Trong N, Ren H, Demotte P, Baños H, Roger AJ, Susko E, Bielow C, De Maio N, Goldman N, Hahn MW, dos Reis M, Le VS, Huttley GA, Lanfear R, Minh BQ (2026) IQ-TREE 3: phylogenomic inference software using complex evolutionary models. Molecular Biology and Evolution 43:msag117. https://doi.org/10.1093/molbev/msag117
 
-PhyParts
+**PhyParts**
+
 Smith SA, Moore MJ, Brown JW, Yang Y (2015) Analysis of phylogenomic datasets reveals conflict, concordance, and gene duplications with examples from animals and plants. BMC Evolutionary Biology 15:150. https://doi.org/10.1186/s12862-015-0423-0
+
+**ASTRAL quartet support**
+
+Sayyari E, Mirarab S (2016) Fast coalescent-based computation of local branch support from quartet frequencies. Molecular Biology and Evolution 33:1654–1668. https://doi.org/10.1093/molbev/msw079
+
+**Quartet Sampling**
+
+Pease JB, Brown JW, Walker JF, Hinchliff CE, Smith SA (2018) Quartet Sampling distinguishes lack of support from conflicting support in the green plant tree of life. American Journal of Botany 105:385–403. https://doi.org/10.1002/ajb2.1016
+
+**Internode certainty**
+
+Salichos L, Rokas A (2013) Inferring ancient divergences requires genes with strong phylogenetic signals. Nature 497:327–331. https://doi.org/10.1038/nature12130
+
+Salichos L, Stamatakis A, Rokas A (2014) Novel information theory-based measures for quantifying incongruence among phylogenetic trees. Molecular Biology and Evolution 31:1261–1271. https://doi.org/10.1093/molbev/msu061
+
+**BUCKy**
+
+Ané C, Larget B, Baum DA, Smith SD, Rokas A (2007) Bayesian estimation of concordance among gene trees. Molecular Biology and Evolution 24:412–426. https://doi.org/10.1093/molbev/msl170
+
+Larget BR, Kotha SK, Dewey CN, Ané C (2010) BUCKy: gene tree/species tree reconciliation with Bayesian concordance analysis. Bioinformatics 26:2910–2911. https://doi.org/10.1093/bioinformatics/btq539
