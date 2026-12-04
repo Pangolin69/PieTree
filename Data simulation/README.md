@@ -58,13 +58,7 @@ This is not a coalescent simulation. No sequences are evolved and no multispecie
 
 ## Agreement with the files released with PieTree 0.4.0
 
-Running `run_all.py` reproduces the 0.4.0 `Test files` byte for byte in folders 1 and 4 to 9. In folders 2 and 3, `out.hist` and `out.hist.alts` differ for four of the twelve clades. At each of those clades a single conflicting gene tree is credited to a different alternative clade. Concordant counts, conflicting totals and all other files are identical.
-
-This happened because the 0.4.0 files were generated before ties between equally small conflicting clades were broken in a fixed order. Before that fix the result depended on Python's hash order. The scripts here are deterministic, and future releases will ship their output.
-
-## Making realistic test data
-
-For data that can be defended under a coalescent model, simulate gene trees under the multispecies coalescent with [SimPhy](https://github.com/adamallo/SimPhy) or [msprime](https://tskit.dev/msprime/). Then evolve alignments along them with [AliSim](http://www.iqtree.org/doc/AliSim) or [Seq-Gen](https://github.com/rambaut/Seq-Gen), and run IQ-TREE, PhyParts, ASTRAL, Quartet Sampling, RAxML and BUCKy on the results.
+Running `run_all.py` reproduces the 0.4.0 `Test files` byte for byte in folders 1 and 4 to 9. In folders 2 and 3, `out.hist` and `out.hist.alts` differ for four of the twelve clades. At each of those clades a single conflicting gene tree is credited to a different alternative clade. Concordant counts, conflicting totals and all other files are identical. This happened because the 0.4.0 files were generated before ties between equally small conflicting clades were broken in a fixed order. Before I fixed that the result depended on Python's hash order.
 
 ## Licence and citation
 
