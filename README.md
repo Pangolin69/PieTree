@@ -19,7 +19,7 @@ Download the latest `pietree-0.4.0.zip` from the [Releases page](https://github.
 ## Contents
 
 1. [Installing and starting](#1-installing-and-starting)
-2. [The window](#2-the-window)
+2. [Toolbar](#2-the-window)
 3. [Input files](#3-input-files)
 4. [Pies](#4-pies)
 5. [Branch labels](#5-branch-labels)
