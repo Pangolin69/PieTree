@@ -81,7 +81,7 @@ Please do not switch off Gatekeeper on macOS (for example with `spctl --master-d
 
 ![PieTree when it opens](docs/screenshots/s01_start.png)
 
-## 2. The window
+## 2. Toolbar
 
 The toolbar runs across the top, the figure fills the centre as a white page, the side panel on the right holds the drawing settings, and the status bar at the bottom shows the last message, with a Log button for the full history of the session.
 
